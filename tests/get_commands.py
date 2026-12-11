@@ -23,8 +23,10 @@ def load_command(command_name, commands_json_data) -> str:
     try: 
         command_json_data = commands_json_data[command_name]
         name = command_json_data["name"]
-        args = list(command_json_data["args"])
-        args_data = list(i for i in command_json_data["args"])
+        args = list(i for i in command_json_data["args"])
+        args_data = list()
+        for i in command_json_data["args"]:
+            args_data.append(a for a in command_json_data["args"][i])
 
         return name, args, args_data
         
@@ -33,7 +35,10 @@ def load_command(command_name, commands_json_data) -> str:
     
 json_file = Path() / "tests" / "cache" / "linux_commands.json"
 data = _load_json_file(json_file=json_file)
-print(data)
+#print(data)
+
 data2  = _load_commands(data)
-print(data2)
-print(data[data2[0]])
+#print(data2)
+
+name, args, args_data = load_command(command_name=data[data2[0]], commands_json_data=data)
+print(name, args, args_data)
